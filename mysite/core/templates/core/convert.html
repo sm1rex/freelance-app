@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Currency Converter</title>
+</head>
+<body>
+    <h1>Currency Converter</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label>From Currency (e.g. USD):</label>
+        <input type="text" name="from_currency" required><br>
+
+        <label>To Currency (e.g. EUR):</label>
+        <input type="text" name="to_currency" required><br>
+
+        <label>Amount:</label>
+        <input type="text" name="amount" required><br>
+
+        <button type="submit">Convert</button>
+    </form>
+
+    {% if result %}
+        <h2>Result: {{ result }}</h2>
+    {% endif %}
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>

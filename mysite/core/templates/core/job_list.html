@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Jobs{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">All Jobs</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <ul class="list-group">
+        {% for job in jobs %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>
+                        <a href="{% url 'job_detail' job.id %}">
+                            {{ job.title }}
+                        </a>
+                    </strong><br>
+                    Budget: ${{ job.budget }}<br>
+                    Status: {{ job.status|capfirst }}
+
+                </div>
+
+                {% if user.role == 'freelancer' and job.status == 'open' and not job.freelancer %}
+                    <form method="post" action="" class="ms-3">
+                        {% csrf_token %}
+                        <input type="hidden" name="job_id" value="{{ job.id }}">
+                        <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+                    </form>
+                {% elif user.role == 'freelancer' and job.freelancer == user %}
+                    <span class="badge bg-success">You've claimed this job</span>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li class="list-group-item">No jobs found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

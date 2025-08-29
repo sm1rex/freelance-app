@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<h2>Conversations</h2>
+<ul class="list-group">
+    {% for user in users %}
+        <li class="list-group-item">
+            <a href="{% url 'conversation_detail' user.id %}">{{ user.username }}</a>
+        </li>
+    {% empty %}
+        <li class="list-group-item">No conversations yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

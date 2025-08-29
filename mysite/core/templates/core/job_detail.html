@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% block title %}Job Detail{% endblock %}
+
+{% block content %}
+<h2>{{ job.title }}</h2>
+<p><strong>Description:</strong> {{ job.description }}</p>
+<p><strong>Budget:</strong> ${{ job.budget }}</p>
+<p><strong>Deadline:</strong> {{ job.deadline }}</p>
+<p><strong>Status:</strong> {{ job.status }}</p>
+
+{% if user != job.client and not job.paid %}
+    <a href="{% url 'mark_paid' job.id %}" class="btn btn-success">Mark as Paid</a>
+{% endif %}
+
+{% if user != job.freelancer and job.status == 'claimed' %}
+    <a href="{% url 'mark_delivered' job.id %}" class="btn btn-warning">Mark as Delivered</a>
+{% endif %}
+{% endblock %}

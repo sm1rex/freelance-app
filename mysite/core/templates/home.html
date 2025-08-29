@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+
+{% block title %} Home {% endblock%}
+{% block content %}
+    <h1> Welcome, {{ user.username }} </h1>
+    <p>Your role: {{ user.role }}</p>
+    {% if user.role == 'client' %}
+        <a href="{% url 'job_create' %}" >Post new Job</a>
+    {% endif %}
+{% endblock%}
